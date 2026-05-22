@@ -1,0 +1,18 @@
+:root {
+  --sidebar-width: 260px;
+  --header-height: 62px;
+
+  --color-bg: #f8f8f9;
+  --color-sidebar: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #15152f;
+  --color-muted: #76748a;
+  --color-soft: #f4f5f8;
+  --color-border: #dfe1eb;
+  --color-primary: #3762ee;
+  --color-primary-soft: #8ba6ff;
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --shadow-header: 0 16px 38px rgba(22, 28, 45, 0.08);
+}

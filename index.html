@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/dashboard.css" />
+</head>
+
+<body>
+  <div class="mobile-overlay" data-sidebar-close></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="branding-container">
+          <div class="logo-section">
+            <div class="logo">
+              <img src="./assets/icons/Isolation_Mode.png" alt="Frontend Task logo" />
+            </div>
+            <div class="logo-text">Frontend Task</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" aria-label="Close sidebar" data-sidebar-close>
+            <img src="./assets/icons/panel-right-close.png" alt="" />
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="#" class="nav-item active">
+            <img class="nav-item-logo" src="./assets/icons/marketing.png" alt="" />
+            <span>Campaign</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sb-section-1">
+          <div class="section-1-top">
+            <div class="section-1-top-1">
+              <div class="avatar">
+                <img src="./assets/images/avatar.png" alt="John Doe" />
+              </div>
+              <div class="initials">
+                <div class="thin">John Doe</div>
+                <div class="thinner-light">Admin</div>
+              </div>
+            </div>
+            <button type="button" class="logout-btn" aria-label="Log out">
+              <img src="./assets/icons/logout-square-01.png" alt="" />
+            </button>
+          </div>
+          <div class="section-1-bottom">
+            <span class="thinner-light">Email</span>
+            <span class="thin">johndoe@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="sb-section-2" aria-label="Theme mode">
+          <button type="button" class="lightmode-btn">
+            <img src="./assets/icons/sun-03.png" alt="" />
+            <span>Light</span>
+          </button>
+          <button type="button" class="darkmode-btn">
+            <img src="./assets/icons/moon-02.png" alt="" />
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="header">
+        <div class="header-left-section">
+          <button class="mobile-menu-btn" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" data-sidebar-open>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <button class="header-home-btn" type="button" aria-label="Home">
+            <img src="./assets/icons/%E2%AD%90%EF%B8%8F%20Icon.png" alt="" />
+          </button>
+          <img class="arrow-icon" src="./assets/icons/%E2%AD%90%EF%B8%8F%20Icon%20(1).png" alt="" />
+          <span>Campaign</span>
+        </div>
+
+        <div class="header-right-section">
+          <div class="initials">
+            <div class="thin">John Doe</div>
+            <div class="thinner-light">Admin</div>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/avatar.png" alt="John Doe" />
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="actions">
+          <select class="custom-select" aria-label="Campaign filter">
+            <option value="All">All</option>
+            <option value="Option 1">Option 1</option>
+            <option value="Option 2">Option 2</option>
+            <option value="Option 3">Option 3</option>
+          </select>
+
+          <div class="search-wrapper">
+            <input class="search-bar" type="text" id="search" name="search" placeholder="Search" />
+          </div>
+        </div>
+
+        <section class="campaign-section" aria-label="Empty campaign state">
+          <div class="campaign-image">
+            <img src="./assets/images/OBJECT.png" alt="Campaign empty state illustration" />
+          </div>
+          <button type="button" class="campaign-button">New Campaign</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
