@@ -11,6 +11,24 @@ body {
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+body,
+.sidebar,
+.main-area,
+.header,
+.content,
+.custom-select,
+.search-bar,
+.sb-section-1,
+.sb-section-2,
+.lightmode-btn,
+.darkmode-btn {
+  transition: background-color var(--transition-speed) ease, 
+              color var(--transition-speed) ease, 
+              border-color var(--transition-speed) ease, 
+              box-shadow var(--transition-speed) ease;
 }
 
 body.sidebar-open {

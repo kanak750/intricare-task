@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>All Campaigns - Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/dashboard.css" />
+</head>
+
+<body>
+  <div class="mobile-overlay" data-sidebar-close></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="branding-container">
+          <div class="logo-section">
+            <div class="logo">
+              <img src="./assets/icons/Isolation_Mode.png" alt="Frontend Task logo" />
+            </div>
+            <div class="logo-text">Frontend Task</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" aria-label="Close sidebar" data-sidebar-close>
+            <img src="./assets/icons/panel-right-close.png" alt="" />
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <!-- Main sidebar item now links to campaign-list.html for full flow -->
+          <a href="./campaign-list.html" class="nav-item active">
+            <img class="nav-item-logo" src="./assets/icons/marketing.png" alt="" />
+            <span>Campaign</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sb-section-1">
+          <div class="section-1-top">
+            <div class="section-1-top-1">
+              <div class="avatar">
+                <img src="./assets/images/avatar.png" alt="John Doe" />
+              </div>
+              <div class="initials">
+                <div class="thin">John Doe</div>
+                <div class="thinner-light">Admin</div>
+              </div>
+            </div>
+            <button type="button" class="logout-btn" aria-label="Log out">
+              <img src="./assets/icons/logout-square-01.png" alt="" />
+            </button>
+          </div>
+          <div class="section-1-bottom">
+            <span class="thinner-light">Email</span>
+            <span class="thin">johndoe@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="sb-section-2" aria-label="Theme mode">
+          <button type="button" class="lightmode-btn">
+            <img src="./assets/icons/sun-03.png" alt="" />
+            <span>Light</span>
+          </button>
+          <button type="button" class="darkmode-btn">
+            <img src="./assets/icons/moon-02.png" alt="" />
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="header">
+        <div class="header-left-section">
+          <button class="mobile-menu-btn" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" data-sidebar-open>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <h1 class="header-title">Campaign</h1>
+        </div>
+
+        <div class="header-right-section">
+          <div class="initials">
+            <div class="thin">John Doe</div>
+            <div class="thinner-light">Admin</div>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/avatar.png" alt="John Doe" />
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="dashboard-header-row">
+          <div class="dashboard-title-section">
+            <h2 class="dashboard-title">All Campaigns List</h2>
+            <p class="dashboard-subtitle">A quick look at all of your outreach initiatives.</p>
+          </div>
+          <a href="./mapping.html" class="new-campaign-btn">
+            <span>New Campaign</span>
+          </a>
+        </div>
+
+        <div class="filters-bar">
+          <div class="filters-left">
+            <div class="select-wrapper">
+              <select class="filter-select" id="filter-channel" aria-label="Filter by Channel">
+                <option value="" disabled selected hidden>Channel</option>
+                <option value="All">All Channels</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select class="filter-select" id="filter-status" aria-label="Filter by Status">
+                <option value="" disabled selected hidden>Status</option>
+                <option value="All">All Statuses</option>
+                <option value="Running">Running</option>
+                <option value="Paused">Paused</option>
+              </select>
+            </div>
+            <button type="button" class="clear-filters-btn" id="clear-all-btn">Clear All</button>
+
+            <!-- Inline Search bar inside filters row for premium UX -->
+            <div class="search-wrapper">
+              <input class="search-bar" type="text" id="campaign-search" placeholder="Search campaigns..." aria-label="Search campaigns" />
+            </div>
+          </div>
+
+          <button type="button" class="export-btn" id="export-list-btn">
+            <svg viewBox="0 0 24 24" class="export-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Export List</span>
+          </button>
+        </div>
+
+        <div class="table-responsive-container">
+          <table class="campaigns-table">
+            <thead>
+              <tr>
+                <th class="col-checkbox">
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" id="select-all-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </th>
+                <th class="col-campaign">ALL CAMPAIGNS</th>
+                <th class="col-crm">CRM</th>
+                <th class="col-invites">INVITES SENT</th>
+                <th class="col-reply">REPLY RATE</th>
+                <th class="col-email">EMAIL SENT</th>
+                <th class="col-sender">SENDER</th>
+                <th class="col-status">STATUS</th>
+                <th class="col-limit">DAILY LIMIT</th>
+                <th class="col-actions"></th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-tbody">
+              <!-- Row 1: Tech Founder -->
+              <tr class="campaign-row" data-name="Tech Founder" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Tech Founder</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">2h ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#4f73f6" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Growth Campaign -->
+              <tr class="campaign-row" data-name="Growth Campaign" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Growth Ca...</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <button type="button" class="sync-crm-btn">Sync to CRM</button>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#28c76f" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Campaign Prospecting -->
+              <tr class="campaign-row" data-name="Campaign Prospecting" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Campaign P...</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <button type="button" class="sync-crm-btn">Sync to CRM</button>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#ea5455" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4: Lead Engine -->
+              <tr class="campaign-row" data-name="Lead Engine" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Lead Engine</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">1d ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#f8a300" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5: Campaign Hub -->
+              <tr class="campaign-row" data-name="Campaign Hub" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Campaign Hub</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">5h ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#3f6efe" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <!-- Open menu dropdown on row 5 by default, exactly like the Figma -->
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 6: Tech Founder -->
+              <tr class="campaign-row" data-name="Tech Founder" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Tech Founder</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">6h ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#a0a0b0" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 7: Tech Founder -->
+              <tr class="campaign-row" data-name="Tech Founder" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Tech Founder</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">6h ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#fb8c00" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 8: Tech Founder -->
+              <tr class="campaign-row" data-name="Tech Founder" data-channel="LinkedIn,Email" data-status="Running">
+                <td>
+                  <label class="custom-checkbox-container">
+                    <input type="checkbox" class="row-checkbox" />
+                    <span class="checkbox-checkmark"></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="campaign-info">
+                    <div class="campaign-name-row">
+                      <span class="campaign-name">Tech Founder</span>
+                      <span class="tag tag-linkedin">LinkedIn</span>
+                      <span class="tag tag-email">Email</span>
+                    </div>
+                    <div class="campaign-date">Created On: 21 Jan, 2026</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="crm-info crm-synced">
+                    <div class="crm-status-row">
+                      <svg class="crm-icon animate-spin-hover" viewBox="0 0 24 24">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                      </svg>
+                      <span class="crm-text">Synced</span>
+                    </div>
+                    <div class="crm-time">6h ago</div>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">265</span>
+                    <span class="metric-label">15% Accepted</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">125</span>
+                    <span class="metric-label">10% Received</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="metric-info">
+                    <span class="metric-value">400</span>
+                    <span class="metric-label">10% Mail Opened</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="sender-avatars">
+                    <div class="sender-avatar avatar-first">
+                      <img src="./assets/images/avatar.png" alt="Sender 1" />
+                    </div>
+                    <div class="sender-avatar avatar-second">
+                      <svg viewBox="0 0 100 100" class="sender-svg">
+                        <circle cx="50" cy="50" r="50" fill="#00838f" />
+                        <path d="M50 30a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm0 28c-18 0-30 10-30 20v2h60v-2c0-10-12-20-30-20z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="status-badge status-running">
+                    <span class="status-dot"></span>
+                    <span>Running</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="daily-limit-badge">
+                    <span>40 invites/day</span>
+                    <svg viewBox="0 0 24 24" class="limit-chevron"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                  </div>
+                </td>
+                <td class="action-cell">
+                  <div class="actions-dropdown">
+                    <button type="button" class="actions-trigger" aria-label="More actions">
+                      <svg viewBox="0 0 24 24" class="dots-icon"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                    </button>
+                    <div class="dropdown-menu">
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span>View Analytics</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        <span>Edit Sequence</span>
+                      </button>
+                      <button type="button" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Duplicate</span>
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

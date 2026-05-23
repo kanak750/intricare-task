@@ -2,17 +2,58 @@
   --sidebar-width: 260px;
   --header-height: 62px;
 
+  /* Theme-aware colors (Light Mode) */
   --color-bg: #f8f8f9;
   --color-sidebar: #ffffff;
   --color-surface: #ffffff;
-  --color-text: #15152f;
-  --color-muted: #76748a;
+  --color-text: #2f2b3d;
+  --color-muted: #7c7a90;
   --color-soft: #f4f5f8;
-  --color-border: #dfe1eb;
-  --color-primary: #3762ee;
-  --color-primary-soft: #8ba6ff;
+  --color-border: #e6e6ec;
+  --color-primary: #4f73f6;
+  --color-primary-soft: #8ea7ff;
+  --color-hover: #f3f5fb;
 
-  --radius-sm: 5px;
-  --radius-md: 8px;
-  --shadow-header: 0 16px 38px rgba(22, 28, 45, 0.08);
+  /* Custom palette colors matching Figma */
+  --color-tag-bg: #ebf0ff;
+  --color-tag-text: #4f73f6;
+  --color-crm-synced: #ff5b35;
+  --color-status-green: #28c76f;
+  --color-status-green-bg: #e8f9ee;
+  --color-status-green-border: rgba(40, 199, 111, 0.3);
+  --color-crm-btn-border: #d0d3e3;
+  --color-crm-btn-text: #6e6b7b;
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-pill: 24px;
+  
+  --shadow-header: 0 4px 20px rgba(22, 28, 45, 0.04);
+  --shadow-card: 0 4px 24px rgba(22, 28, 45, 0.03);
+  --shadow-dropdown: 0 8px 30px rgba(22, 28, 45, 0.12);
+
+  --transition-speed: 0.25s;
 }
+
+body.dark-theme {
+  --color-bg: #0f1016;
+  --color-sidebar: #171821;
+  --color-surface: #1f202e;
+  --color-text: #dfdfe6;
+  --color-muted: #8d8f9d;
+  --color-soft: #27293a;
+  --color-border: #2e3046;
+  --color-primary: #5c7eff;
+  --color-primary-soft: #8ca3ff;
+  --color-hover: #2d2f44;
+
+  --color-tag-bg: rgba(79, 115, 246, 0.15);
+  --color-tag-text: #8ea7ff;
+  --color-crm-btn-border: #44476a;
+  --color-crm-btn-text: #dfdfe6;
+  --shadow-header: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-dropdown: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
