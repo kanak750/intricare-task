@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Campaign Stats</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/mapping.css" />
+  <link rel="stylesheet" href="./css/pages/stats.css" />
+</head>
+
+<body class="mapping-page stats-page">
+  <div class="mobile-overlay" data-sidebar-close></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="branding-container">
+          <div class="logo-section">
+            <div class="logo">
+              <img src="./assets/icons/Isolation_Mode.png" alt="Frontend Task logo" />
+            </div>
+            <div class="logo-text">Frontend Task</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" aria-label="Close sidebar" data-sidebar-close>
+            <img src="./assets/icons/panel-right-close.png" alt="" />
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="./index.html" class="nav-item active">
+            <img class="nav-item-logo" src="./assets/icons/marketing.png" alt="" />
+            <span>Campaign</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sb-section-1">
+          <div class="section-1-top">
+            <div class="section-1-top-1">
+              <div class="avatar">
+                <img src="./assets/images/avatar.png" alt="John Doe" />
+              </div>
+              <div class="initials">
+                <div class="thin">John Doe</div>
+                <div class="thinner-light">Admin</div>
+              </div>
+            </div>
+            <button type="button" class="logout-btn" aria-label="Log out">
+              <img src="./assets/icons/logout-square-01.png" alt="" />
+            </button>
+          </div>
+          <div class="section-1-bottom">
+            <span class="thinner-light">Email</span>
+            <span class="thin">johndoe@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="sb-section-2" aria-label="Theme mode">
+          <button type="button" class="lightmode-btn">
+            <img src="./assets/icons/sun-03.png" alt="" />
+            <span>Light</span>
+          </button>
+          <button type="button" class="darkmode-btn">
+            <img src="./assets/icons/moon-02.png" alt="" />
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="header mapping-header">
+        <div class="header-left-section mapping-breadcrumb">
+          <button class="mobile-menu-btn" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" data-sidebar-open>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <a href="./index.html">Campaign</a>
+          <span class="breadcrumb-separator">&rsaquo;</span>
+          <span class="current-page">Tech Founder</span>
+        </div>
+
+        <div class="header-right-section">
+          <div class="initials">
+            <div class="thin">John Doe</div>
+            <div class="thinner-light">Admin</div>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/avatar.png" alt="John Doe" />
+          </div>
+        </div>
+      </header>
+
+      <main class="content stats-content">
+        <nav class="campaign-steps" aria-label="Campaign setup steps">
+          <a href="./mapping.html" class="campaign-step completed">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6h7M9 12h7M9 18h7" />
+                <path d="M5.5 6h.01M5.5 12h.01M5.5 18h.01" />
+              </svg>
+            </span>
+            <span>Define Target Audience</span>
+          </a>
+          <span class="step-chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span>
+          <a href="#" class="campaign-step completed">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.5 13.5c-2.7 0-4.5 1.5-4.5 3.8V19" />
+                <path d="M10.5 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+                <path d="M18 8v6M21 11h-6" />
+              </svg>
+            </span>
+            <span>Sender Profiles</span>
+          </a>
+          <span class="step-chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span>
+          <a href="./settings.html" class="campaign-step completed">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+                <path d="M12 3.8v2M12 18.2v2M4.8 12h2M17.2 12h2M6.9 6.9l1.4 1.4M15.7 15.7l1.4 1.4M17.1 6.9l-1.4 1.4M8.3 15.7l-1.4 1.4" />
+              </svg>
+            </span>
+            <span>Settings</span>
+          </a>
+          <span class="step-chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></span>
+          <a href="./stats.html" class="campaign-step active" aria-current="step">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 7h12a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 18 19H6a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 6 7Z" />
+                <path d="M8 4.5V8M16 4.5V8M4.5 11h15M8 16v-2h3v2H8ZM14 16v-2h2" />
+              </svg>
+            </span>
+            <span>Stats</span>
+          </a>
+        </nav>
+
+        <div class="stats-filters">
+          <select class="custom-select" aria-label="Stats filter">
+            <option>All</option>
+          </select>
+          <div class="search-wrapper">
+            <input class="search-bar" type="text" placeholder="Search" aria-label="Search campaigns" />
+          </div>
+        </div>
+
+        <div class="stats-layout">
+          <section class="stats-main">
+            <article class="campaign-summary-card">
+              <div class="summary-head">
+                <div>
+                  <h1><span class="campaign-megaphone"></span>Tech Founder</h1>
+                  <div class="channel-tags">
+                    <span>LinkedIn</span>
+                    <span>Email</span>
+                  </div>
+                </div>
+                <div class="summary-actions">
+                  <span class="running-badge"><span></span>Running</span>
+                  <button type="button" aria-label="Pause campaign" class="icon-action pause-action"></button>
+                  <button type="button" aria-label="Edit campaign" class="icon-action edit-action"></button>
+                </div>
+              </div>
+              <div class="progress-box">
+                <div class="progress-track"><span></span></div>
+                <div class="progress-meta">
+                  <span>Created: 8 Jan, 2026</span>
+                  <span class="meta-divider"></span>
+                  <span class="crm-badge">CRM Connected</span>
+                  <strong>74 / 200 prospects processed</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="overview-card">
+              <div class="card-title-row">
+                <h2>Campaign Overview</h2>
+                <div class="mini-tabs"><button>LinkedIn</button><button>Email</button></div>
+              </div>
+              <div class="bar-chart">
+                <div class="bar-item">
+                  <div class="metric-title">New Leads</div>
+                  <strong>1,628</strong>
+                  <span class="bar purple" style="height: 130px"></span>
+                </div>
+                <div class="bar-item">
+                  <div class="metric-title">Invites Sent<span class="info-mark">i</span></div>
+                  <strong>988 <em class="good">61%</em></strong>
+                  <span class="bar blue" style="height: 89px"></span>
+                </div>
+                <div class="bar-item">
+                  <div class="metric-title">Invites Accepted<span class="info-mark">i</span></div>
+                  <strong>507 <em class="warn">49%</em></strong>
+                  <span class="bar mint" style="height: 69px"></span>
+                </div>
+                <div class="bar-item">
+                  <div class="metric-title">Messages Sent</div>
+                  <strong>460 <em class="good">91%</em></strong>
+                  <span class="bar green" style="height: 112px"></span>
+                </div>
+                <div class="bar-item">
+                  <div class="metric-title">Replies<span class="info-mark">i</span></div>
+                  <strong>202 <em class="warn">44%</em></strong>
+                  <span class="bar pale" style="height: 53px"></span>
+                </div>
+              </div>
+            </article>
+
+            <div class="bottom-grid">
+              <article class="actions-card">
+                <div class="card-title-row">
+                  <div>
+                    <h2>Campaign Actions</h2>
+                    <p>Execution stats &amp; engagement signals</p>
+                  </div>
+                  <div class="mini-tabs"><button>LinkedIn</button><button>Email</button></div>
+                </div>
+                <div class="actions-stats">
+                  <div><span>Remaining Leads:</span><strong>110</strong></div>
+                  <div><span>Profile Viewed:</span><strong>45</strong></div>
+                  <div><span>Follow-up message:</span><strong>10</strong></div>
+                  <div><span>Profile Followed:</span><strong>140</strong></div>
+                  <div><span>InMails Sent:</span><strong>20</strong></div>
+                  <div><span>Skills Endorsed:</span><strong>50</strong></div>
+                  <div><span>Emails:</span><strong>89</strong></div>
+                  <div><span>Comments Added:</span><strong>54</strong></div>
+                </div>
+                <div class="team-strip">
+                  <strong>Team:</strong>
+                  <span class="team-avatar a1"></span>
+                  <span class="team-avatar a2"></span>
+                  <span class="team-avatar a3"></span>
+                </div>
+              </article>
+
+              <article class="reply-card">
+                <h2>Reply Performance</h2>
+                <p>Top reply channel</p>
+                <div class="reply-meter"><span>Follow-up <strong>80%</strong></span><div><i style="width:80%"></i></div></div>
+                <div class="reply-meter green-meter"><span>InMail <strong>32%</strong></span><div><i style="width:62%"></i></div></div>
+                <div class="reply-meter red-meter"><span>Email <strong>11%</strong></span><div><i style="width:61%"></i></div></div>
+                <div class="reply-meter"><span>Connection Message <strong>79%</strong></span><div><i style="width:79%"></i></div></div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="stats-side">
+            <article class="analysis-card">
+              <h2>Reply Analysis</h2>
+              <div class="gauge">
+                <div class="gauge-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="gauge-center"><strong>80%</strong><span>Discussions</span></div>
+              </div>
+              <div class="analysis-table">
+                <strong>Status</strong><strong>Results</strong>
+                <span><i class="positive-dot"></i>Positive</span><b>12%</b>
+                <span><i class="neutral-dot"></i>Neutral</span><b>14%</b>
+                <span><i class="negative-dot"></i>Negative</span><b>8%</b>
+              </div>
+            </article>
+
+            <article class="activity-card">
+              <h2>Recent Campaign Activity</h2>
+              <div class="activity-list">
+                <div class="activity-item blue">
+                  <span class="activity-dot"></span>
+                  <time>09:14 AM</time>
+                  <strong>Campaign started</strong>
+                  <p>by <a href="#">Arman S.</a></p>
+                </div>
+                <div class="activity-item purple">
+                  <span class="activity-dot"></span>
+                  <time>10:30 AM</time>
+                  <strong>Reply received</strong>
+                  <p>from <a href="#">Suresh K.</a></p>
+                </div>
+                <div class="activity-item red">
+                  <span class="activity-dot"></span>
+                  <time>10:35 AM</time>
+                  <strong>Follow-up message sent</strong>
+                  <p>by System</p>
+                </div>
+                <div class="activity-item accepted">
+                  <time>10:35 AM</time>
+                  <strong>Connection accepted</strong>
+                  <p>by <a href="#">Suresh K.</a> (Prospect)</p>
+                </div>
+                <div class="activity-item orange last">
+                  <span class="activity-dot"></span>
+                  <time>10:45 AM</time>
+                  <strong>Campaign paused</strong>
+                  <p>by <a href="#">Arman S.</a></p>
+                </div>
+              </div>
+              <a href="#" class="activity-log">Open Activity Log</a>
+            </article>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>

@@ -24,3 +24,11 @@ window.addEventListener("resize", () => {
     setSidebarOpen(false);
   }
 });
+
+document.querySelectorAll("[data-accordion] .accordion-header").forEach((header) => {
+  header.addEventListener("click", () => {
+    const panel = header.closest("[data-accordion]");
+    const isCollapsed = panel.classList.toggle("is-collapsed");
+    header.setAttribute("aria-expanded", String(!isCollapsed));
+  });
+});

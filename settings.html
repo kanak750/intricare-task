@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Campaign Settings</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/mapping.css" />
+  <link rel="stylesheet" href="./css/pages/settings.css" />
+</head>
+
+<body class="mapping-page settings-page">
+  <div class="mobile-overlay" data-sidebar-close></div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="branding-container">
+          <div class="logo-section">
+            <div class="logo">
+              <img src="./assets/icons/Isolation_Mode.png" alt="Frontend Task logo" />
+            </div>
+            <div class="logo-text">Frontend Task</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" aria-label="Close sidebar" data-sidebar-close>
+            <img src="./assets/icons/panel-right-close.png" alt="" />
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="./index.html" class="nav-item active">
+            <img class="nav-item-logo" src="./assets/icons/marketing.png" alt="" />
+            <span>Campaign</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sb-section-1">
+          <div class="section-1-top">
+            <div class="section-1-top-1">
+              <div class="avatar">
+                <img src="./assets/images/avatar.png" alt="John Doe" />
+              </div>
+              <div class="initials">
+                <div class="thin">John Doe</div>
+                <div class="thinner-light">Admin</div>
+              </div>
+            </div>
+            <button type="button" class="logout-btn" aria-label="Log out">
+              <img src="./assets/icons/logout-square-01.png" alt="" />
+            </button>
+          </div>
+          <div class="section-1-bottom">
+            <span class="thinner-light">Email</span>
+            <span class="thin">johndoe@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="sb-section-2" aria-label="Theme mode">
+          <button type="button" class="lightmode-btn">
+            <img src="./assets/icons/sun-03.png" alt="" />
+            <span>Light</span>
+          </button>
+          <button type="button" class="darkmode-btn">
+            <img src="./assets/icons/moon-02.png" alt="" />
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="header mapping-header">
+        <div class="header-left-section mapping-breadcrumb">
+          <button class="mobile-menu-btn" type="button" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false" data-sidebar-open>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <a href="./index.html">Campaign</a>
+          <span class="breadcrumb-separator">&rsaquo;</span>
+          <span class="current-page">Advance Campaign</span>
+        </div>
+
+        <div class="header-right-section">
+          <div class="initials">
+            <div class="thin">John Doe</div>
+            <div class="thinner-light">Admin</div>
+          </div>
+          <div class="avatar">
+            <img src="./assets/images/avatar.png" alt="John Doe" />
+          </div>
+        </div>
+      </header>
+
+      <main class="content mapping-content settings-content">
+        <nav class="campaign-steps" aria-label="Campaign setup steps">
+          <a href="./mapping.html" class="campaign-step completed">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6h7M9 12h7M9 18h7" />
+                <path d="M5.5 6h.01M5.5 12h.01M5.5 18h.01" />
+              </svg>
+            </span>
+            <span>Define Target Audience</span>
+          </a>
+          <span class="step-chevron">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </span>
+          <a href="#" class="campaign-step completed">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.5 13.5c-2.7 0-4.5 1.5-4.5 3.8V19" />
+                <path d="M10.5 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+                <path d="M18 8v6M21 11h-6" />
+              </svg>
+            </span>
+            <span>Sender Profiles</span>
+          </a>
+          <span class="step-chevron">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </span>
+          <a href="./settings.html" class="campaign-step active" aria-current="step">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" />
+                <path d="M12 3.8v2M12 18.2v2M4.8 12h2M17.2 12h2M6.9 6.9l1.4 1.4M15.7 15.7l1.4 1.4M17.1 6.9l-1.4 1.4M8.3 15.7l-1.4 1.4" />
+              </svg>
+            </span>
+            <span>Settings</span>
+          </a>
+          <span class="step-chevron">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </span>
+          <a href="#" class="campaign-step">
+            <span class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 7h12a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 18 19H6a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 6 7Z" />
+                <path d="M8 4.5V8M16 4.5V8M4.5 11h15M8 16v-2h3v2H8ZM14 16v-2h2" />
+              </svg>
+            </span>
+            <span>Stats</span>
+          </a>
+        </nav>
+
+        <section class="settings-panel" aria-label="Campaign settings form">
+          <div class="campaign-name-group">
+            <label for="campaign-name">Campaign name</label>
+            <input id="campaign-name" type="text" value="New Outreach Campaign" />
+          </div>
+
+          <div class="sending-heading">
+            <h1>Sending Window</h1>
+            <p>Define when the campaign runs</p>
+          </div>
+
+          <div class="settings-grid">
+            <section class="sending-card" aria-label="Sending window">
+              <button type="button" class="timezone-select">
+                <span>USA Outreach Time</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+              </button>
+
+              <div class="day-row" aria-label="Sending days">
+                <button type="button" class="day-chip selected">MON</button>
+                <button type="button" class="day-chip selected">TUE</button>
+                <button type="button" class="day-chip selected">WED</button>
+                <button type="button" class="day-chip selected">THU</button>
+                <button type="button" class="day-chip disabled">FRI</button>
+                <button type="button" class="day-chip selected">SAT</button>
+                <button type="button" class="day-chip disabled">SUN</button>
+                <button type="button" class="day-delete" aria-label="Delete sending window">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M10 11v6M14 11v6M6 6l1 15h10l1-15" /></svg>
+                </button>
+              </div>
+
+              <div class="time-row">
+                <div class="time-field">
+                  <span class="time-icon"></span>
+                  <span>11:30 AM - 04:00 PM</span>
+                </div>
+                <div class="timezone-field">USA Timezone</div>
+              </div>
+
+              <button type="button" class="add-window">
+                <span>+</span>
+                Add New Window
+              </button>
+            </section>
+
+            <section class="ai-card" aria-label="AI assist">
+              <div class="ai-top">
+                <div>
+                  <div class="ai-title">
+                    <span class="ai-icon">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10v7H7zM9 11V8a3 3 0 0 1 6 0v3M10 15h.01M14 15h.01M12 5V3M5 8H3M21 8h-2" /></svg>
+                    </span>
+                    <strong>AI Assist</strong>
+                    <span>Optional</span>
+                  </div>
+                  <p>Define when the campaign runs</p>
+                </div>
+                <button type="button" class="train-ai">Train AI</button>
+              </div>
+
+              <div class="ai-option">
+                <span class="option-icon message-icon"></span>
+                <div>
+                  <h2>Auto message after reply detected</h2>
+                  <p>AI auto-replies to leads who message you back</p>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                </label>
+              </div>
+
+              <div class="ai-option">
+                <span class="option-icon reply-icon"></span>
+                <div>
+                  <h2>Auto handle leads after <span class="follow-count">2</span> Follow-ups</h2>
+                  <p>AI takes over after two follow-ups.</p>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" />
+                  <span></span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="zapier-panel" aria-label="Zapier trigger events">
+          <div class="zapier-header">
+            <label class="check-line">
+              <input type="checkbox" checked />
+              <span></span>
+              Select events to trigger zapier
+            </label>
+            <span class="info-dot">i</span>
+          </div>
+
+          <div class="event-row">
+            <label class="check-line">
+              <input type="checkbox" checked />
+              <span></span>
+              Response received
+            </label>
+            <label class="check-line">
+              <input type="checkbox" />
+              <span></span>
+              Invite sent
+            </label>
+            <label class="check-line">
+              <input type="checkbox" />
+              <span></span>
+              Invitation accepted
+            </label>
+            <label class="check-line">
+              <input type="checkbox" />
+              <span></span>
+              Invitation withdrawn
+            </label>
+            <label class="check-line">
+              <input type="checkbox" />
+              <span></span>
+              Followup Sent
+            </label>
+          </div>
+
+          <div class="works-row">
+            <span>Works With</span>
+            <span class="integration zapier-logo">zapier</span>
+            <span class="integration n8n-logo">n8n</span>
+            <span class="integration webhook-logo">webhooks</span>
+          </div>
+        </section>
+
+        <div class="settings-footer">
+          <p>If a lead answers your invite, message, or InMail, we<br />stop sending further steps automatically. <a href="#">Learn more</a></p>
+          <div class="settings-actions">
+            <a href="./mapping.html" class="previous-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7 5 12l5 5M5 12h10a4 4 0 0 1 4 4v1" /></svg>
+              Previous
+            </a>
+            <a href="./stats.html" class="next-button">Next</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
